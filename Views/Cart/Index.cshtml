@@ -1,0 +1,40 @@
+﻿@model IEnumerable<WebApplication1.Models.CartItem>
+@{
+    ViewData["Title"] = "Koszyk";
+}
+
+<h2>Koszyk</h2>
+
+@if (!Model.Any())
+{
+    <p>Brak produktów w koszyku.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr><th>Produkt</th><th>Ilość</th><th>Cena</th><th>Akcje</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var it in Model)
+            {
+                <tr>
+                    <td>@(it.Product?.Name ?? ("Id:" + it.ProductId))</td>
+                    <td>@it.Quantity</td>
+                    <td>@(it.Product.Price.ToString("C"))</td>
+                    <td>@((it.Product.Price * it.Quantity).ToString("C"))</td>
+                    <td>
+                        <form asp-action="Remove" method="post">
+                            <input type="hidden" name="id" value="@it.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger">Usuń</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <form asp-action="Checkout" method="post">
+        <button type="submit" class="btn btn-success">Złóż zamówienie</button>
+    </form>
+}

@@ -1,0 +1,21 @@
+﻿@model IEnumerable<WebApplication1.Models.Order>
+@{
+    ViewData["Title"] = "Zamówienia";
+}
+<h2>Zamówienia</h2>
+
+<table class="table">
+    <thead><tr><th>Id</th><th>User</th><th>Created</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>@o.Id</td>
+                <td>@o.User?.Username</td>
+                <td>@o.CreatedAt.ToLocalTime()</td>
+                <td>@o.Status</td>
+                <td><a asp-controller="Order" asp-action="Details" asp-route-id="@o.Id">Szczegóły</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

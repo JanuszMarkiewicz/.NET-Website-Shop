@@ -1,0 +1,19 @@
+﻿@model IEnumerable<WebApplication1.Models.Order>
+@{
+    ViewData["Title"] = "Moje zamówienia";
+}
+<h2>Moje zamówienia</h2>
+
+@foreach (var o in Model)
+{
+    <div class="card mb-2 p-2">
+        <strong>Nr @o.Id</strong> - @o.CreatedAt.ToLocalTime() - Status: @o.Status
+        <ul>
+            @foreach (var it in o.Items)
+            {
+                <li>@it.ProductId - ilość: @it.Quantity - cena: @it.UnitPrice.ToString("C")</li>
+            }
+        </ul>
+        <a asp-action="Details" asp-route-id="@o.Id">Szczegóły</a>
+    </div>
+}

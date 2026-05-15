@@ -1,0 +1,32 @@
+﻿@model WebApplication1.Models.Order
+@{
+    ViewData["Title"] = "Szczegóły zamówienia";
+}
+
+<h2>Zamówienie nr @Model.Id</h2>
+
+<p>
+    Użytkownik: @(Model.User?.Username ?? "nieznany") <br />
+    Data: @Model.CreatedAt.ToLocalTime() <br />
+    Status: @Model.Status
+</p>
+
+<h4>Pozycje</h4>
+<table class="table table-striped">
+    <thead>
+        <tr><th>Produkt</th><th>Ilość</th><th>Cena jednostkowa</th><th>Razem</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var it in Model.Items)
+        {
+            <tr>
+                <td>@(it.Product != null ? it.Product.Name : ("Id:" + it.ProductId))</td>
+                <td>@it.Quantity</td>
+                <td>@(it.UnitPrice.ToString("C"))</td>
+                <td>@((it.UnitPrice * it.Quantity).ToString("C"))</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p><strong>Wartość zamówienia: </strong> @(Model.Items.Sum(i => i.UnitPrice * i.Quantity).ToString("C"))</p>

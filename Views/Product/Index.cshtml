@@ -1,0 +1,41 @@
+﻿@model IEnumerable<WebApplication1.Models.Product>
+@{
+    ViewData["Title"] = "Produkty";
+}
+
+<h2>Produkty</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nazwa</th>
+            <th>Cena</th>
+            <th>Stan</th>
+            <th>Akcja</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>@p.Price.ToString("C")</td>
+                <td>@p.Stock</td>
+                <td>
+                    @if (p.Stock > 0)
+                    {
+                        <form asp-controller="Cart" asp-action="Add" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="productId" value="@p.Id" />
+                            <button type="submit" class="btn btn-sm btn-primary">Dodaj do koszyka</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-muted">Brak w magazynie</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

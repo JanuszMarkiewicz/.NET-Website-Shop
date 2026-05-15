@@ -1,0 +1,15 @@
+﻿@model IEnumerable<WebApplication1.Models.User>
+@{
+    ViewData["Title"] = "Użytkownicy";
+}
+<h2>Użytkownicy</h2>
+
+<table class="table">
+    <thead><tr><th>Id</th><th>Username</th><th>Email</th><th>Role</th></tr></thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr><td>@u.Id</td><td>@u.Username</td><td>@u.Email</td><td>@u.Role</td></tr>
+        }
+    </tbody>
+</table>
